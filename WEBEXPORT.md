@@ -31,7 +31,7 @@ emscripten has a specific LLVM version which is a cornerstone of its binary comp
 
 In order to export godot-dlang project to web target you will need to build godot engine with gdextension support, for that you will need to get an emscripten tools.
 
-1) clone godot git repo, and go read the godot guide https://docs.godotengine.org/en/stable/contributing/development/compiling/compiling_for_web.html
+1) clone godot git repo, and go read the godot guide https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_web.html
 2) proceed to emsdk site and follow the instructions https://emscripten.org/docs/getting_started/downloads.html
 3) build godot export templates for web 
 	- `scons platform=web dlink_enabled=yes target=template_debug debug=yes` 
