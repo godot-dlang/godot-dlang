@@ -396,11 +396,11 @@ struct Vector3 {
     }
 
     real_t distanceSquaredTo(in Vector3 other) const {
-        return (other - this).length();
+        return (other - this).lengthSquared();
     }
 
     real_t distanceTo(in Vector3 other) const {
-        return (other - this).lengthSquared();
+        return (other - this).length();
     }
 
     real_t dot(in Vector3 other) const {
