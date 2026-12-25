@@ -246,7 +246,7 @@ struct GDExtensionMethodInfo
 }
 
 alias GDExtensionClassGetPropertyList = const(GDExtensionPropertyInfo) * function(GDExtensionClassInstancePtr p_instance, uint32_t* r_count);
-alias GDExtensionClassFreePropertyList = void function(GDExtensionClassInstancePtr p_instance, const(GDExtensionPropertyInfo)* p_list);
+alias GDExtensionClassFreePropertyList = void function(GDExtensionClassInstancePtr p_instance, const(GDExtensionPropertyInfo)* p_list); /* Deprecated in Godot 4.3. Use `GDExtensionClassFreePropertyList2` instead. */
 alias GDExtensionClassFreePropertyList2 = void function(GDExtensionClassInstancePtr p_instance, const(GDExtensionPropertyInfo)* p_list, uint32_t p_count);
 alias GDExtensionClassPropertyCanRevert = GDExtensionBool function(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name);
 alias GDExtensionClassPropertyGetRevert = GDExtensionBool function(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret);
@@ -558,7 +558,7 @@ struct GDExtensionCallableCustomInfo2
 }
 
 /* Pointer to custom ScriptInstance native implementation. */
-alias GDExtensionScriptInstanceDataPtr = void*; 
+alias GDExtensionScriptInstanceDataPtr = void*;
 
 alias GDExtensionScriptInstanceSet = GDExtensionBool function(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionConstVariantPtr p_value);
 alias GDExtensionScriptInstanceGet = GDExtensionBool function(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret);
@@ -2770,12 +2770,12 @@ alias GDExtensionInterfaceObjectGetScriptInstance = GDExtensionScriptInstanceDat
  * @name object_set_script_instance
  * @since 4.5
  *
- * Set the script instance data attached to this object.
+ * Set the script instance attached to this object.
  *
  * @param p_object A pointer to the Object.
- * @param p_script_instance A pointer to the script instance data to attach to this object.
+ * @param p_script_instance A pointer to the script instance to attach to this object. Create a script instance through the latest version of "script_instance_create()".
  */
-alias GDExtensionInterfaceObjectSetScriptInstance = void function(GDExtensionObjectPtr p_object, GDExtensionScriptInstanceDataPtr p_script_instance);
+alias GDExtensionInterfaceObjectSetScriptInstance = void function(GDExtensionObjectPtr p_object, GDExtensionScriptInstancePtr p_script_instance);
 
 /**
  * @name callable_custom_create
