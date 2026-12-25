@@ -295,11 +295,11 @@ struct Vector4 {
     }
 
     real_t distanceSquaredTo(in Vector4 b) const {
-        return (b - this).length();
+        return (b - this).lengthSquared();
     }
 
     real_t distanceTo(in Vector4 b) const {
-        return (b - this).lengthSquared();
+        return (b - this).length();
     }
 
     Vector4 directionTo(in Vector4 to) const {
