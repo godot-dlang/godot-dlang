@@ -72,6 +72,28 @@ package(godot) template godotMethods(T) {
         overloadError!godotMethods());
 }
 
+// True if `mf` overrides a method that one of T's D base classes already registers
+// under the same name. Such methods must not be registered again (error since Godot 4.8),
+// the base class wrapper calls the override anyway because it is a virtual call in D.
+// `methodsOf` is the template that lists the registered methods, e.g. `godotMethods`
+package(godot) template isRegisteredInBase(T, alias mf, alias methodsOf) {
+    // @Virtual methods are registered separately for each class
+    enum bool isSame(alias baseMf) = godotName!baseMf == godotName!mf
+        && !hasUDA!(baseMf, Virtual) && !hasUDA!(mf, Virtual);
+
+    template isInBase(Base) {
+        static if (extendsGodotBaseClass!Base)
+            enum bool isInBase = anySatisfy!(isSame, methodsOf!Base);
+        else
+            enum bool isInBase = false;
+    }
+
+    static if (__traits(isOverrideFunction, mf))
+        enum bool isRegisteredInBase = anySatisfy!(isInBase, BaseClassesTuple!T);
+    else
+        enum bool isRegisteredInBase = false;
+}
+
 package(godot) template godotSignals(T) {
     enum isSignalExpr(string n) = q{ isCallable!(mixin("T."~n))
 		&& ( hasUDA!(mixin("T."~n), Signal) || is(ReturnType!(mixin("T."~n)) == Signal) ) };
@@ -133,8 +155,12 @@ package(godot) template godotPropertySetters(T) {
 }
 
 package(godot) template godotPropertyNames(T) {
-    alias godotPropertyNames = NoDuplicates!(staticMap!(godotName, godotPropertyGetters!T,
-            godotPropertySetters!T));
+    enum bool isNewGetter(alias mf) = !isRegisteredInBase!(T, mf, godotPropertyGetters);
+    enum bool isNewSetter(alias mf) = !isRegisteredInBase!(T, mf, godotPropertySetters);
+
+    alias godotPropertyNames = NoDuplicates!(staticMap!(godotName,
+            Filter!(isNewGetter, godotPropertyGetters!T),
+            Filter!(isNewSetter, godotPropertySetters!T)));
 }
 
 package(godot) template godotEnums(T) {

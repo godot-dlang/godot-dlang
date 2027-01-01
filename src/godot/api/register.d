@@ -562,10 +562,10 @@ void register(T)(GDExtensionClassLibraryPtr lib) if (is(T == class)) {
                 enum string externalName = godotName!mf;
             else
                 enum string externalName = (fullyQualifiedName!mf).replace(".", "_");
-            static if (!hasUDA!(mf, Virtual))
-                registerMethod!mf();
-            else
+            static if (hasUDA!(mf, Virtual))
                 registerVirtualMethod!mf();
+            else static if (!isRegisteredInBase!(T, mf, godotMethods))
+                registerMethod!mf();
         }
     }
 
