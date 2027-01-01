@@ -712,6 +712,8 @@ static if (godotversion.VERSION_MINOR > 1) {
         @Property int foo;
 
         @Method void doSomething() {}
+
+        @Property int answer() { return 0; }
     }
 }
 else {
@@ -728,6 +730,8 @@ else {
         @Property int foo;
 
         @Method void doSomething() {}
+
+        @Property int answer() { return 0; }
     }
 }
 
@@ -741,6 +745,9 @@ class SomeConcreteClass : SomeBaseClass {
         foo = 42; // test expects it to be 42
         print("i'm concrete class");
     }
+
+    @Property
+    override int answer() { return 42; }
 }
 
 

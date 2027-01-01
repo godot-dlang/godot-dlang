@@ -22,9 +22,19 @@ func _ready():
 	base.do_something()
 	assert(base.foo == 42, "do_something expected to set base.foo, did you broke virtual call resolution?")
 	
+	# overridden property getters should be resolved the same way
+	assert(base.answer == 42, "expected overridden 'answer' getter to be called")
+	
 	# since this is an Object it is up to you to release it when you've done with it
 	# don't forget to free it when it is no longer in use
 	base.free()
+	
+	# same for a class that overrides an already overridden method
+	var sub = SomeConcreteSubClass.new() as SomeBaseClass
+	sub.do_something()
+	assert(sub.foo == 64, "do_something expected to be called on SomeConcreteSubClass")
+	assert(sub.answer == 42, "expected inherited 'answer' getter to be called")
+	sub.free()
 
 	# TestD class extends Label which is attached to panel, weird but ok
 	var test_class = $Panel/Label as TestD
