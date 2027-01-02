@@ -47,6 +47,7 @@ version(Emscripten) {
 
 
 @Rename("TestD")
+@EditorIcon("res://icon.png")
 class Test : GodotScript!Label {
     /++
 	Simulate OOP inheritance and polymorphism with implicit conversion to Label

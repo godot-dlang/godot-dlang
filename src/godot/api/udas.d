@@ -25,6 +25,17 @@ Requires Godot 4.3 or newer.
 +/
 enum RuntimeOnly;
 
+/++
+A UDA to set the icon of a class in the Godot editor.
+
+Requires Godot 4.4 or newer. For older versions use the `[icons]` section in the
+.gdextension file.
++/
+struct EditorIcon {
+    /// path to the image, for example "res://icons/my_class.svg"
+    string path;
+}
+
 /// 
 enum RPCMode {
     disabled,
