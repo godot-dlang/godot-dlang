@@ -342,12 +342,16 @@ void register(T)(GDExtensionClassLibraryPtr lib) if (is(T == class)) {
 
     StringName snClass = StringName(name);
     StringName snBase = StringName(baseName);
+    static if (hasUDA!(T, EditorIcon))
+        String iconPath = String(getUDAs!(T, EditorIcon)[0].path);
     if (gdextension_interface_classdb_register_extension_class6 !is null) {
         GDExtensionClassCreationInfo6 class_info;
         // v4.7+
         class_info.create_instance_func = &createFunc3!T;
         // v4.4+
         class_info.get_virtual_func = &getVirtualFn2;
+        static if (hasUDA!(T, EditorIcon))
+            class_info.icon_path = cast(GDExtensionConstStringPtr) &iconPath;
         // v4.3+
         class_info.is_runtime = IS_RUNTIME_ONLY;
         // v4.2+
@@ -364,6 +368,8 @@ void register(T)(GDExtensionClassLibraryPtr lib) if (is(T == class)) {
         // v4.4+
         class_info.create_instance_func = &createFunc2!T;
         class_info.get_virtual_func = &getVirtualFn2;
+        static if (hasUDA!(T, EditorIcon))
+            class_info.icon_path = cast(GDExtensionConstStringPtr) &iconPath;
         // v4.3+
         class_info.is_runtime = IS_RUNTIME_ONLY;
         // v4.2+
@@ -380,6 +386,8 @@ void register(T)(GDExtensionClassLibraryPtr lib) if (is(T == class)) {
         // v4.4+
         class_info.create_instance_func = &createFunc2!T;
         class_info.get_virtual_func = &getVirtualFn2;
+        static if (hasUDA!(T, EditorIcon))
+            class_info.icon_path = cast(GDExtensionConstStringPtr) &iconPath;
         // v4.3+
         class_info.is_runtime = IS_RUNTIME_ONLY;
         // v4.2+

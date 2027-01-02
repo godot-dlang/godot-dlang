@@ -171,6 +171,25 @@ web = "libmydplugin.wasm"
 
 > Note that entry_symbol should match class registration in D inside of `GodotNativeLibrary` declaration
 
+##### Custom class icons (optional)
+
+To show your own icon for a class in the editor, add `@EditorIcon` to the class (Godot 4.4+):
+
+```d
+@EditorIcon("res://icons/greeter.svg")
+class Greeter : GodotScript!Node {
+```
+
+For Godot 4.1 to 4.3, add an `[icons]` section to the `.gdextension` file instead:
+
+```
+[icons]
+
+Greeter = "res://icons/greeter.svg"
+```
+
+> In `[icons]`, use the class name as it appears in Godot. If the class has a `@Rename("NewName")` attribute, use `NewName` here.
+
 #### Use D scripts in godot
 - If you still have godot editor open reload project by using main menu `Project->Reload Current Project`
 - In editor now create an empty `3D Node` scene
